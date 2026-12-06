@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script src="texts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <div class="page">
+    <header class="brand">
+      <svg width="48" height="42" viewBox="0 0 48 42" fill="none">
+        <path d="M13 3h12M19 3v36m-6 0h12M13 11H8a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h5m12-20h15a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25" />
+      </svg>
+      <h1>TypingTest</h1>
+    </header>
+
+    <main class="test">
+      <div class="settings" id="settings">
+        <div class="mode-options">
+          <button class="setting-button is-active" type="button" data-action="mode" data-value="time">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="8" />
+              <path d="M10 5v5l3 2" />
+            </svg>
+            Time
+          </button>
+          <button class="setting-button" type="button" data-action="mode" data-value="words"><span>A</span> Words</button>
+        </div>
+        <div class="limit-options">
+          <button class="setting-button" type="button" data-action="limit" data-value="15">15</button>
+          <button class="setting-button is-active" type="button" data-action="limit" data-value="30">30</button>
+          <button class="setting-button" type="button" data-action="limit" data-value="60">60</button>
+          <button class="setting-button" type="button" data-action="limit" data-value="120">120</button>
+        </div>
+        <label class="custom-limit" for="custom-limit">Custom
+          <input id="custom-limit" type="number" min="1" max="600" step="1" value="30" autocomplete="off">
+          <span id="limit-unit">s</span>
+        </label>
+      </div>
+
+      <button class="button button--primary start-button" id="start-button" type="button" data-action="start">
+        Start test
+        <svg width="14" height="20" viewBox="0 0 14 20" fill="none"><path d="m4 4 6 6-6 6" /></svg>
+      </button>
+
+      <section class="typing-panel" id="typing-panel" hidden>
+        <p class="progress" id="progress"></p>
+        <div class="typing-viewport" id="typing-viewport">
+          <div class="words" id="words"><span class="caret" id="caret"></span></div>
+          <label class="visually-hidden" for="typing-input">Type the displayed text</label>
+          <textarea class="typing-input" id="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="10000" disabled></textarea>
+        </div>
+        <div class="test-actions">
+          <button class="button" type="button" data-action="restart">
+            Restart
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M20 7v5h-5m5 0a8 8 0 1 0-2 6M20 7l-4 5" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="results" id="results" hidden>
+        <h2 class="visually-hidden">Test results</h2>
+        <dl class="result-stats">
+          <div><dt>test type</dt><dd id="result-type"></dd></div>
+          <div><dt>cpm</dt><dd id="result-cpm"></dd></div>
+          <div><dt>accuracy</dt><dd id="result-accuracy"></dd></div>
+          <div><dt>characters</dt><dd id="result-characters"></dd></div>
+          <div><dt>errors</dt><dd id="result-errors"></dd></div>
+        </dl>
+        <div class="test-actions results__actions">
+          <button class="button" type="button" data-action="restart">
+            Restart
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M20 7v5h-5m5 0a8 8 0 1 0-2 6M20 7l-4 5" />
+            </svg>
+          </button>
+          <button class="button button--primary" type="button" data-action="next">
+            Next test
+            <svg width="14" height="20" viewBox="0 0 14 20" fill="none"><path d="m4 4 6 6-6 6" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>
