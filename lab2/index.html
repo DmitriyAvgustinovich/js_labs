@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="page">
+    <section class="todo">
+      <h1 class="visually-hidden" id="todo-title">Todo list</h1>
+
+      <div class="list-screen" id="list-screen">
+        <div class="empty-state" id="empty-state">
+          <img class="empty-state__image" src="assets/empty-list.svg" width="300" height="300" alt="">
+          <p>Add a task to get started</p>
+        </div>
+
+        <ul class="todo-list" id="todo-list" hidden></ul>
+        <button class="clear-list" id="clear-list" type="button" data-action="clear" hidden>Clear list</button>
+        <button class="add-task" id="add-task" type="button" data-action="open">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2v28M2 16h28" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="task-editor" id="task-editor" hidden>
+        <h2 class="visually-hidden" id="editor-title">New task</h2>
+        <header class="task-editor__header">
+          <button class="editor-button" type="button" data-action="close">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="M29 16H3m0 0 8-8m-8 8 8 8" />
+            </svg>
+          </button>
+          <button class="editor-button" type="submit">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="m4 16 8 8L28 8" />
+            </svg>
+          </button>
+        </header>
+        <label class="visually-hidden" for="task-input">Task text</label>
+        <textarea class="task-input" id="task-input" name="task" placeholder="Add New Task..." maxlength="1000" required></textarea>
+      </form>
+
+      <p class="storage-message" id="storage-message" role="status" hidden></p>
+      <p class="visually-hidden" id="task-status" role="status"></p>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="todo-item">
+      <label class="todo-item__check">
+        <input class="task-checkbox" type="checkbox" data-action="done">
+        <span class="checkmark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="m3 7 3 3 5-6" />
+          </svg>
+        </span>
+      </label>
+      <p class="todo-item__text"></p>
+      <div class="todo-item__actions">
+        <button class="item-button" type="button" data-action="edit">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6" />
+            <path d="m10 14 1-4 9-9 3 3-9 9-4 1Zm8-11 3 3" />
+          </svg>
+        </button>
+        <button class="item-button item-button--delete" type="button" data-action="delete">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="11" fill="currentColor" stroke="none" />
+            <path d="m7 7 8 8m0-8-8 8" stroke="#fff" />
+          </svg>
+        </button>
+      </div>
+    </li>
+  </template>
+</body>
+
+</html>
