@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script src="currencies.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="page">
+    <section class="converter">
+      <div class="status-bar">
+        <span>9:41</span>
+        <svg width="80" height="20" viewBox="0 0 80 20" fill="none">
+          <path d="M2 14v3h3v-3H2Zm5-3v6h3v-6H7Zm5-3v9h3V8h-3Zm5-3v12h3V5h-3Z" fill="currentColor" />
+          <path d="M27 8a14 14 0 0 1 20 0m-17 3a10 10 0 0 1 14 0m-11 3a5 5 0 0 1 8 0" stroke="currentColor" stroke-width="2.5" />
+          <circle cx="37" cy="17" r="1.5" fill="currentColor" />
+          <rect x="55" y="5" width="21" height="11" rx="3" stroke="currentColor" />
+          <rect x="57" y="7" width="17" height="7" rx="1" fill="currentColor" />
+          <path d="M78 8v5" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="converter-screen" id="converter-screen">
+        <header class="converter__header">
+          <h1>Currency converter</h1>
+        </header>
+
+        <div class="currency-fields">
+          <div class="currency-card is-active" data-field="0">
+            <button class="currency-card__select" type="button" data-action="open-currencies" data-field="0">
+              <span class="currency-info">
+                <span class="currency-code" id="first-code">RUB</span>
+                <span class="currency-name" id="first-name">Russian Ruble</span>
+              </span>
+              <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+                <path d="m5 5 7 7-7 7" />
+              </svg>
+            </button>
+            <label class="visually-hidden" for="first-amount">First amount</label>
+            <input class="amount" id="first-amount" type="text" value="0₽" data-action="activate-field" data-field="0" readonly inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="currency-card" data-field="1">
+            <button class="currency-card__select" type="button" data-action="open-currencies" data-field="1">
+              <span class="currency-info">
+                <span class="currency-code" id="second-code">USD</span>
+                <span class="currency-name" id="second-name">US Dollar</span>
+              </span>
+              <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+                <path d="m5 5 7 7-7 7" />
+              </svg>
+            </button>
+            <label class="visually-hidden" for="second-amount">Second amount</label>
+            <input class="amount" id="second-amount" type="text" value="0$" data-action="activate-field" data-field="1" readonly inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="keypad">
+          <button class="key key--utility" type="button" data-action="clear">AC</button>
+          <button class="key key--utility" type="button" data-action="backspace">
+            <span class="visually-hidden">Backspace</span>
+            <svg width="40" height="30" viewBox="0 0 40 30" fill="none">
+              <path d="M14 4h22v22H14L3 15 14 4Z" />
+              <path d="m20 10 10 10m0-10L20 20" />
+            </svg>
+          </button>
+
+          <button class="key" type="button" data-action="digit" data-value="7">7</button>
+          <button class="key" type="button" data-action="digit" data-value="8">8</button>
+          <button class="key" type="button" data-action="digit" data-value="9">9</button>
+          <button class="key" type="button" data-action="digit" data-value="4">4</button>
+          <button class="key" type="button" data-action="digit" data-value="5">5</button>
+          <button class="key" type="button" data-action="digit" data-value="6">6</button>
+          <button class="key" type="button" data-action="digit" data-value="1">1</button>
+          <button class="key" type="button" data-action="digit" data-value="2">2</button>
+          <button class="key" type="button" data-action="digit" data-value="3">3</button>
+          <button class="key key--zero" type="button" data-action="digit" data-value="0">0</button>
+          <button class="key" type="button" data-action="decimal">,</button>
+        </div>
+      </div>
+
+      <div class="currency-screen" id="currency-screen" hidden>
+        <header class="converter__header">
+          <button class="back-button" type="button" data-action="close-currencies">
+            <span class="visually-hidden">Back</span>
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none">
+              <path d="M29 12H3m0 0 8-8m-8 8 8 8" />
+            </svg>
+          </button>
+          <h2>Choose currency</h2>
+        </header>
+
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="8" cy="8" r="5.5" />
+            <path d="m12 12 5 5" />
+          </svg>
+          <label class="visually-hidden" for="currency-search">Search currency</label>
+          <input id="currency-search" type="text" placeholder="Search currency..." autocomplete="off" spellcheck="false">
+          <button class="search__clear" type="button" data-action="clear-search">
+            <span class="visually-hidden">Clear search</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" fill="currentColor" stroke="none" />
+              <path d="m6 6 6 6m0-6-6 6" stroke="#fff" />
+            </svg>
+          </button>
+        </div>
+
+        <ul class="currency-list" id="currency-list"></ul>
+        <p class="empty-search" id="empty-search" hidden>No currencies found</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="currency-template">
+    <li>
+      <button class="currency-option" type="button" data-action="select-currency">
+        <span class="currency-info">
+          <span class="currency-code"></span>
+          <span class="currency-name"></span>
+        </span>
+        <svg class="selection-mark" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="m5 12 5 5 9-11" />
+        </svg>
+      </button>
+    </li>
+  </template>
+</body>
+
+</html>
