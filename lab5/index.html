@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#market">
+        <span class="brand-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 17V9m8 11V4m8 11V7M1 12h6m2-4h6m2 3h6" /></svg></span>
+        CoinScope
+      </a>
+      <nav class="navigation">
+        <a href="#market" data-page="market">Market</a>
+        <a href="#portfolio" data-page="portfolio">Portfolio</a>
+      </nav>
+      <div class="header-actions">
+        <div class="history-buttons">
+          <button class="icon-button" type="button" data-action="back"><span class="visually-hidden">Back</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17 10H3m0 0 6-6m-6 6 6 6" /></svg></button>
+          <button class="icon-button" type="button" data-action="forward"><span class="visually-hidden">Forward</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10h14m0 0-6-6m6 6-6 6" /></svg></button>
+        </div>
+        <button class="button button--secondary" id="refresh-button" type="button" data-action="refresh"><span class="refresh-icon">↻</span><span id="refresh-label">Refresh</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="update-status"><span class="status-dot" id="status-dot"></span><span id="update-status">Loading market data</span><a href="https://www.coingecko.com/">CoinGecko</a></div>
+
+    <section class="view" id="market-view">
+      <div class="page-heading"><div><p class="eyebrow">THE MARKET AT A GLANCE</p><h1>Market overview</h1><p class="subtitle">The top 100 cryptocurrencies, all in one place.</p></div><a class="button button--secondary" href="#portfolio">Open portfolio <span>↗</span></a></div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-label">Tracked assets</span><strong id="market-count">0</strong><span class="stat-note">Ranked by market capitalization</span></div>
+        <div class="stat-card"><span class="stat-label">Tracked market cap</span><strong id="market-cap"></strong><span class="stat-note">Combined value of the top 100</span></div>
+        <div class="stat-card"><span class="stat-label">Gainers in 24 hours</span><strong class="is-positive" id="market-gainers"></strong><span class="stat-note" id="gainers-note"></span></div>
+      </div>
+
+      <div class="panel market-panel">
+        <div class="filters">
+          <label class="field field--search" for="market-search">Search coins<input id="market-search" type="search" placeholder="Name or symbol" autocomplete="off" data-filter="search"></label>
+          <label class="field" for="minimum-price">Min price, USD<input id="minimum-price" type="number" min="0" step="any" placeholder="0.00" data-filter="min"></label>
+          <label class="field" for="maximum-price">Max price, USD<input id="maximum-price" type="number" min="0" step="any" placeholder="No limit" data-filter="max"></label>
+          <button class="button button--quiet filter-reset" type="button" data-action="clear-filters">Reset filters</button>
+        </div>
+        <p class="form-error filters-error" id="filter-error" hidden></p>
+        <div class="table-heading"><h2>Cryptocurrencies</h2><span class="muted" id="market-results">Loading…</span></div>
+        <div class="table-scroll" id="market-scroll">
+          <table class="market-table">
+            <thead><tr>
+              <th><button type="button" data-action="sort" data-key="rank">Rank <span class="sort-indicator"></span></button></th>
+              <th><button type="button" data-action="sort" data-key="name">Asset <span class="sort-indicator"></span></button></th>
+              <th class="numeric"><button type="button" data-action="sort" data-key="price">Price <span class="sort-indicator"></span></button></th>
+              <th class="numeric"><button type="button" data-action="sort" data-key="change">24h change <span class="sort-indicator"></span></button></th>
+              <th class="numeric"><button type="button" data-action="sort" data-key="marketCap">Market cap <span class="sort-indicator"></span></button></th>
+            </tr></thead>
+            <tbody id="market-body"><tr id="market-empty-row"><td colspan="5"><div class="empty-state"><span class="loading-wheel" id="market-loader"></span><h3 id="market-empty-heading">Loading the market</h3><p id="market-empty-text">Fetching the latest prices.</p><button class="button button--secondary" type="button" data-action="retry" id="market-retry" hidden>Try again</button></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="coin-view" hidden>
+      <a class="back-link" href="#market">← Back to market</a>
+      <div class="panel empty-state" id="coin-state"><span class="loading-wheel" id="coin-loader"></span><h2 id="coin-state-text">Loading coin details</h2><button class="button button--secondary" type="button" data-action="retry">Try again</button></div>
+      <div id="coin-content" hidden>
+        <div class="page-heading"><div class="coin-heading"><span class="coin-badge coin-badge--large" id="coin-badge"></span><div><p class="eyebrow" id="coin-symbol"></p><h1 id="coin-name"></h1></div></div><span class="rank-badge" id="coin-rank"></span></div>
+        <div class="stats-grid coin-stats">
+          <div class="stat-card"><span class="stat-label">Current price</span><strong id="coin-price"></strong><span class="stat-note">USD</span></div>
+          <div class="stat-card" id="coin-change-card"><span class="stat-label">24h change</span><strong id="coin-change"></strong><span class="stat-note">Price performance</span></div>
+          <div class="stat-card" id="coin-cap-card"><span class="stat-label">Market cap</span><strong id="coin-cap"></strong><span class="stat-note">Circulating market value</span></div>
+          <div class="stat-card" id="coin-volume-card"><span class="stat-label">24h volume</span><strong id="coin-volume"></strong><span class="stat-note">Trading activity</span></div>
+        </div>
+
+        <div class="coin-layout">
+          <section class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Price history</h2><p class="muted">Price in USD</p></div><div class="timeframes">
+              <button type="button" data-action="timeframe" data-days="1">1D</button><button type="button" data-action="timeframe" data-days="7">7D</button><button type="button" data-action="timeframe" data-days="30">30D</button><button type="button" data-action="timeframe" data-days="365">1Y</button>
+            </div></div>
+            <div class="chart-wrap"><canvas id="price-chart" hidden></canvas><div class="chart-empty" id="chart-empty"><span class="loading-wheel" id="chart-loader"></span><p id="chart-message">Loading price history…</p><button class="button button--quiet" type="button" data-action="retry-history" id="chart-retry" hidden>Retry chart</button></div></div>
+            <p class="chart-note muted" id="chart-note" hidden></p>
+          </section>
+          <section class="panel converter-panel">
+            <h2>Quick conversion</h2><p class="muted">Explore the current exchange value.</p>
+            <label class="field" for="convert-amount">Coin amount<input id="convert-amount" type="number" min="0" step="any" value="1" inputmode="decimal"></label>
+            <label class="field" for="convert-currency">Convert to<select id="convert-currency"><option value="usd">USD — US Dollar</option><option value="eur">EUR — Euro</option><option value="btc">BTC — Bitcoin</option></select></label>
+            <div class="conversion-result"><span class="stat-label">Estimated value</span><strong id="convert-result"></strong><p id="convert-error" class="muted" hidden></p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="portfolio-view" hidden>
+      <div class="page-heading"><div><p class="eyebrow">YOUR PERSONAL OVERVIEW</p><h1>Your portfolio</h1><p class="subtitle">Track your holdings, cost and performance.</p></div><span class="sync-badge">● Synced across tabs</span></div>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-label">Current value</span><strong id="portfolio-value">$0.00</strong><span class="stat-note" id="portfolio-price-note">Based on current market prices</span></div>
+        <div class="stat-card"><span class="stat-label">Total invested</span><strong id="portfolio-cost">$0.00</strong><span class="stat-note">Sum of all purchase costs</span></div>
+        <div class="stat-card"><span class="stat-label">Total profit / loss</span><strong id="portfolio-pnl">$0.00</strong><span class="stat-note" id="portfolio-pnl-percent"></span></div>
+      </div>
+
+      <div class="portfolio-layout">
+        <section class="panel transaction-panel">
+          <h2>Add a transaction</h2><p class="muted">Record a purchase to update your holdings.</p>
+          <form id="transaction-form" novalidate>
+            <label class="field" for="transaction-coin">Coin<select id="transaction-coin" name="coinId" required><option value="">Choose a coin</option></select></label>
+            <label class="field" for="transaction-quantity">Quantity<input id="transaction-quantity" name="quantity" type="number" min="0" step="any" placeholder="0.00" inputmode="decimal" required></label>
+            <div class="price-label"><label for="transaction-price">Purchase price, USD</label><button class="text-button" type="button" data-action="use-price" id="use-market-price">Use market price</button></div>
+            <input id="transaction-price" name="buyPrice" type="number" min="0" step="any" placeholder="0.00" inputmode="decimal" required>
+            <p class="form-error" id="transaction-error" hidden></p>
+            <button class="button button--primary form-submit" type="submit">+ Add transaction</button>
+          </form>
+        </section>
+        <section class="panel holdings-panel">
+          <div class="panel-heading"><div><h2>Your holdings</h2><p class="muted" id="holdings-count">0 assets</p></div></div>
+          <div class="table-scroll portfolio-table-scroll"><table><thead><tr><th>Asset</th><th class="numeric">Quantity</th><th class="numeric">Avg. buy</th><th class="numeric">Current price</th><th class="numeric">Value</th><th class="numeric">PnL</th></tr></thead><tbody id="holdings-body"><tr id="holdings-empty-row"><td colspan="6"><div class="empty-state"><h3>No holdings yet</h3><p>Add your first transaction to start tracking.</p></div></td></tr></tbody></table></div>
+        </section>
+      </div>
+
+      <section class="panel transactions-panel">
+        <div class="panel-heading"><div><h2>Transactions</h2><p class="muted" id="transactions-count">0 purchases</p></div></div>
+        <div class="table-scroll portfolio-table-scroll"><table><thead><tr><th>Asset</th><th class="numeric">Quantity</th><th class="numeric">Buy price</th><th class="numeric">Cost</th><th>Added</th><th></th></tr></thead><tbody id="transactions-body"><tr id="transactions-empty-row"><td colspan="6"><div class="empty-state"><h3>No transactions yet</h3><p>Your recorded purchases will appear here.</p></div></td></tr></tbody></table></div>
+      </section>
+    </section>
+
+    <section class="panel empty-state" id="not-found-view" hidden><p class="eyebrow">404</p><h1>Page not found</h1><p>This page does not exist.</p><a class="button button--primary" href="#market">Open market</a></section>
+  </main>
+
+  <aside class="notice" id="notice" hidden><div><strong id="notice-heading"></strong><p id="notice-message"></p><button class="text-button" id="notice-retry" type="button" data-action="retry">Try again</button></div><button class="icon-button" type="button" data-action="dismiss-notice"><span class="visually-hidden">Dismiss notification</span>×</button></aside>
+
+  <template id="market-row-template"><tr><td class="rank-cell" data-cell="rank"></td><td><a class="coin-link" data-cell="link"><span class="coin-badge" data-cell="badge"></span><span class="coin-label"><strong data-cell="name"></strong><small data-cell="symbol"></small></span></a></td><td class="numeric price-cell" data-cell="price"></td><td class="numeric" data-cell="change"></td><td class="numeric" data-cell="cap"></td></tr></template>
+  <template id="holding-row-template"><tr><td><a class="coin-link" data-cell="link"><span class="coin-badge" data-cell="badge"></span><span class="coin-label"><strong data-cell="name"></strong><small data-cell="symbol"></small></span></a></td><td class="numeric" data-cell="quantity"></td><td class="numeric" data-cell="average"></td><td class="numeric" data-cell="price"></td><td class="numeric" data-cell="value"></td><td class="numeric" data-cell="pnl"></td></tr></template>
+  <template id="transaction-row-template"><tr><td><a class="coin-link" data-cell="link"><span class="coin-label"><strong data-cell="name"></strong><small data-cell="symbol"></small></span></a></td><td class="numeric" data-cell="quantity"></td><td class="numeric" data-cell="price"></td><td class="numeric" data-cell="cost"></td><td class="date-cell" data-cell="date"></td><td><button class="text-button delete-button" type="button" data-action="delete-transaction">Remove</button></td></tr></template>
+</body>
+
+</html>
