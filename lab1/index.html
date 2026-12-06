@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="page">
+    <section class="calculator">
+      <header class="calculator__header">
+        <h1 id="calculator-title">Калькулятор</h1>
+        <span class="memory-indicator" id="memory-indicator">M</span>
+      </header>
+
+      <div class="screen">
+        <div class="screen__top">
+          <p class="expression" id="expression">&nbsp;</p>
+          <button class="backspace" type="button" data-action="backspace">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9 5h11v14H9l-7-7 7-7Z" />
+              <path d="m12 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <label class="visually-hidden" for="display">Результат</label>
+        <input id="display" class="display" type="text" value="0" readonly inputmode="decimal" autocomplete="off"
+          spellcheck="false">
+      </div>
+
+      <div class="memory-keys">
+        <button type="button" data-action="memory-clear">MC</button>
+        <button type="button" data-action="memory-read">MR</button>
+        <button type="button" data-action="memory-save">MS</button>
+        <button type="button" data-action="memory-add">M+</button>
+        <button type="button" data-action="memory-subtract">M−</button>
+      </div>
+
+      <div class="keypad">
+        <button class="key key--utility" type="button" data-action="clear">AC</button>
+        <button class="key key--utility" type="button" data-action="negate">+/−</button>
+        <button class="key key--utility" type="button" data-action="percent">%</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="/">÷</button>
+
+        <button class="key" type="button" data-action="digit" data-value="7">7</button>
+        <button class="key" type="button" data-action="digit" data-value="8">8</button>
+        <button class="key" type="button" data-action="digit" data-value="9">9</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="*">×</button>
+
+        <button class="key" type="button" data-action="digit" data-value="4">4</button>
+        <button class="key" type="button" data-action="digit" data-value="5">5</button>
+        <button class="key" type="button" data-action="digit" data-value="6">6</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="-">−</button>
+
+        <button class="key" type="button" data-action="digit" data-value="1">1</button>
+        <button class="key" type="button" data-action="digit" data-value="2">2</button>
+        <button class="key" type="button" data-action="digit" data-value="3">3</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="+">+</button>
+
+        <button class="key key--zero" type="button" data-action="digit" data-value="0">0</button>
+        <button class="key" type="button" data-action="decimal">,</button>
+        <button class="key key--operator" type="button" data-action="equals">=</button>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

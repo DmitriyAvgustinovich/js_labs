@@ -1,0 +1,197 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  --surface: #202124;
+  --key: #343538;
+  --key-hover: #45464a;
+  --accent: #ffad42;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background: #e9ebef;
+  color: #f8f8f9;
+}
+
+button, input { font: inherit; }
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.calculator {
+  width: min(100%, 380px);
+  padding: 26px 24px 24px;
+  border: 1px solid #ffffff0d;
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: 0 24px 65px #1b23302b, 0 4px 12px #1b233017;
+}
+
+.calculator__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0;
+  color: #c2c3c7;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.memory-indicator {
+  display: grid;
+  width: 25px;
+  height: 23px;
+  place-items: center;
+  border: 1px solid #525359;
+  border-radius: 6px;
+  color: #73747b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.memory-indicator.is-saved {
+  border-color: #ffad4259;
+  background: #ffad4214;
+  color: var(--accent);
+}
+
+.screen { padding: 25px 1px 17px; }
+
+.screen__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+}
+
+.expression {
+  margin: 0;
+  overflow: hidden;
+  color: #a2a3ab;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.backspace {
+  display: grid;
+  flex-shrink: 0;
+  width: 32px;
+  height: 28px;
+  padding: 4px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #a2a3ab;
+}
+
+.backspace:hover { background: var(--key); color: #fff; }
+.backspace svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.5; }
+
+.display {
+  width: 100%;
+  height: 90px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  text-align: right;
+}
+
+.display--medium { font-size: 42px; }
+.display--small { font-size: 29px; }
+.display--error { color: #ffb0a5; font-size: 32px; }
+
+.memory-keys {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 7px 0 17px;
+  border-top: 1px solid #ffffff0f;
+}
+
+.memory-keys button {
+  min-height: 40px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #ceced3;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.memory-keys button:hover { background: var(--key); color: var(--accent); }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.key {
+  display: grid;
+  min-width: 0;
+  height: 66px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--key);
+  color: #fff;
+  font-size: 27px;
+  font-weight: 400;
+  transition: background-color .15s, transform .1s;
+}
+
+.key:hover { background: var(--key-hover); }
+.key:active, .key.is-pressed { transform: scale(.94); }
+.key--utility { background: #a4a5aa; color: #17181b; font-size: 23px; font-weight: 500; }
+.key--utility:hover { background: #bfc0c5; }
+.key--operator { background: var(--accent); color: #202124; font-size: 32px; }
+.key--operator:hover { background: #ffc16e; }
+.key--operator.is-selected { background: #fff3e2; color: #a85b00; }
+.key--zero { grid-column: span 2; justify-items: start; padding-left: 28px; border-radius: 40px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
